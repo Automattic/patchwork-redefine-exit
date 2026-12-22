@@ -1,6 +1,7 @@
 {
 	"name": "automattic/patchwork-redefine-exit",
 	"description": "Use antecedent/patchwork to redefine `exit` and `die` for more robust PHPUnit testing.",
+	"license": "GPL-2.0-or-later",
 	"keywords": [
 		"patchwork",
 		"testing",
@@ -9,29 +10,21 @@
 		"die",
 		"phpunit"
 	],
-	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=7.4",
 		"antecedent/patchwork": "^2.2"
 	},
 	"require-dev": {
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src"
 		]
 	},
-	"scripts": {
-		"phpunit": [
-			"phpunit-select-config phpunit.#.xml.dist --colors=always"
-		],
-		"test-php": "@composer phpunit",
-		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
 	"extra": {
 		"branch-alias": {
 			"dev-trunk": "3.0.x-dev"
@@ -40,5 +33,12 @@
 			"link-template": "https://github.com/Automattic/patchwork-redefine-exit/compare/v${old}...v${new}"
 		},
 		"mirror-repo": "Automattic/patchwork-redefine-exit"
+	},
+	"scripts": {
+		"phpunit": [
+			"phpunit-select-config phpunit.#.xml.dist --colors=always"
+		],
+		"test-php": "@composer phpunit",
+		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
 	}
 }
